@@ -1,0 +1,28 @@
+{
+  "bitBrowserApiUrl": "http://127.0.0.1:54345",
+  "accountRegistryPath": "",
+  "homeUrl": "https://x.com/home",
+  "allowLive": true,
+  "liveAllowedAccountIds": [],
+  "dailyLikeLimit": 1000,
+  "sessionsPerDayMin": 1,
+  "sessionsPerDayMax": 2,
+  "sessionWindowStart": "09:00",
+  "sessionWindowEnd": "22:00",
+  "sessionDurationMinSeconds": 90,
+  "sessionDurationMaxSeconds": 180,
+  "scrollsPerSessionMin": 4,
+  "scrollsPerSessionMax": 8,
+  "dwellMinSeconds": 4,
+  "dwellMaxSeconds": 12,
+  "likeProbability": 0.15,
+  "maxLikesPerSession": 1000,
+  "profileLockTimeoutSeconds": 15,
+  "profileLockStaleMinutes": 30,
+  "bitBrowserChromeDriverPath": "",
+  "excludedTextPatterns": [
+    "giveaway",
+    "airdrop",
+    "crypto signal"
+  ]
+}

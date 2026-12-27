@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X &#x6570;&#x636e;&#x53ef;&#x89c6;&#x5316;</title>
+    <link rel="stylesheet" href="analytics.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <h1>X &#x6570;&#x636e;&#x53ef;&#x89c6;&#x5316;</h1>
+          <p id="subtitle">&#x8bfb;&#x53d6;&#x6700;&#x8fd1;&#x4e00;&#x6b21;&#x5206;&#x6790;&#x56de;&#x590d;&#x548c;&#x5206;&#x6790;&#x4e3b;&#x8d34;&#x7ed3;&#x679c;</p>
+        </div>
+        <div class="top-actions">
+          <label class="metric-picker">
+            &#x6307;&#x6807;
+            <select id="metricSelect">
+              <option value="likeCount">&#x70b9;&#x8d5e;</option>
+              <option value="replyCount">&#x8bc4;&#x8bba;</option>
+              <option value="repostCount">&#x8f6c;&#x53d1;</option>
+              <option value="viewCount" selected>&#x67e5;&#x770b;</option>
+            </select>
+          </label>
+          <label class="metric-picker">
+            &#x65f6;&#x95f4;
+            <select id="rangeSelect">
+              <option value="all">&#x5168;&#x90e8;</option>
+              <option value="7d">&#x8fd1; 7 &#x5929;</option>
+              <option value="30d">&#x8fd1; 30 &#x5929;</option>
+              <option value="custom">&#x81ea;&#x5b9a;&#x4e49;</option>
+            </select>
+          </label>
+          <label class="date-filter" id="startDateWrap">
+            &#x5f00;&#x59cb;
+            <input id="startDate" type="date">
+          </label>
+          <label class="date-filter" id="endDateWrap">
+            &#x7ed3;&#x675f;
+            <input id="endDate" type="date">
+          </label>
+          <button id="refreshButton" type="button">&#x5237;&#x65b0;&#x6570;&#x636e;</button>
+        </div>
+      </header>
+
+      <section id="status" class="status" role="status"></section>
+
+      <section class="summary-grid" aria-label="data summary">
+        <article class="summary-card">
+          <span>&#x56de;&#x590d;&#x6761;&#x6570;</span>
+          <strong id="replyTotal">0</strong>
+          <small id="replyLatest">&#x6700;&#x8fd1;&#x65b0;&#x589e; 0</small>
+        </article>
+        <article class="summary-card">
+          <span>&#x4e3b;&#x8d34;&#x6761;&#x6570;</span>
+          <strong id="postTotal">0</strong>
+          <small id="postLatest">&#x6700;&#x8fd1;&#x65b0;&#x589e; 0</small>
+        </article>
+        <article class="summary-card">
+          <span id="replyMetricLabel">&#x56de;&#x590d;&#x603b;&#x67e5;&#x770b;</span>
+          <strong id="replyMetricTotal">0</strong>
+          <small id="replyEngagement">&#x603b;&#x4e92;&#x52a8; 0</small>
+        </article>
+        <article class="summary-card">
+          <span id="postMetricLabel">&#x4e3b;&#x8d34;&#x603b;&#x67e5;&#x770b;</span>
+          <strong id="postMetricTotal">0</strong>
+          <small id="postEngagement">&#x603b;&#x4e92;&#x52a8; 0</small>
+        </article>
+      </section>
+
+      <section class="chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="dailyChartTitle">&#x6309;&#x5929;&#x65b0;&#x589e;&#x67e5;&#x770b;</h2>
+            <p>&#x6309;&#x53d1;&#x5e03;&#x65f6;&#x95f4;&#x805a;&#x5408;&#x6bcf;&#x5929;&#x4ea7;&#x751f;&#x7684;&#x6240;&#x9009;&#x4e92;&#x52a8;&#x6307;&#x6807;</p>
+          </div>
+        </div>
+        <div id="dailyChart" class="chart"></div>
+      </section>
+
+      <section class="chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="cumulativeChartTitle">&#x7d2f;&#x8ba1;&#x67e5;&#x770b;&#x603b;&#x91cf;</h2>
+            <p>&#x4ece;&#x6700;&#x65e9;&#x65e5;&#x671f;&#x7d2f;&#x8ba1;&#x5230;&#x6700;&#x8fd1;&#x65e5;&#x671f;</p>
+          </div>
+        </div>
+        <div id="cumulativeChart" class="chart"></div>
+      </section>
+
+      <section class="table-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>&#x6bcf;&#x65e5;&#x660e;&#x7ec6;</h2>
+            <p id="tableHint">&#x56de;&#x590d;&#x548c;&#x4e3b;&#x8d34;&#x6309;&#x65e5;&#x671f;&#x5bf9;&#x9f50;&#x5c55;&#x793a;&#x67e5;&#x770b;&#x6570;&#x636e;</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>&#x65e5;&#x671f;</th>
+                <th>&#x56de;&#x590d;&#x6761;&#x6570;</th>
+                <th id="replyDailyHeader">&#x56de;&#x590d;&#x65b0;&#x589e;&#x67e5;&#x770b;</th>
+                <th id="replyTotalHeader">&#x56de;&#x590d;&#x7d2f;&#x8ba1;&#x67e5;&#x770b;</th>
+                <th>&#x4e3b;&#x8d34;&#x6761;&#x6570;</th>
+                <th id="postDailyHeader">&#x4e3b;&#x8d34;&#x65b0;&#x589e;&#x67e5;&#x770b;</th>
+                <th id="postTotalHeader">&#x4e3b;&#x8d34;&#x7d2f;&#x8ba1;&#x67e5;&#x770b;</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="analytics.js"></script>
+  </body>
+</html>

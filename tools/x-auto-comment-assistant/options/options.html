@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X 评论草稿助手设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <h1>设置</h1>
+      <form id="settingsForm">
+        <label>
+          API 基础地址
+          <input id="apiBaseUrl" name="apiBaseUrl" type="url" placeholder="https://api.openai.com/v1" required>
+        </label>
+
+        <label>
+          API 密钥
+          <input id="apiKey" name="apiKey" type="password" autocomplete="off" placeholder="sk-...">
+        </label>
+
+        <label>
+          模型
+          <input id="model" name="model" type="text" placeholder="gpt-4.1-mini" required>
+        </label>
+
+        <label>
+          展示的热门推文数量
+          <input id="topN" name="topN" type="number" min="1" max="20" step="1" required>
+        </label>
+
+        <label>
+          最大输出 Token
+          <input id="maxTokens" name="maxTokens" type="number" min="100" max="8000" step="100" placeholder="2000" required>
+        </label>
+
+        <label>
+          回复语言
+          <input id="replyLanguage" name="replyLanguage" type="text" placeholder="American English" required>
+        </label>
+
+        <label>
+          角色人设
+          <textarea id="personaPrompt" name="personaPrompt" rows="6" placeholder="用于控制评论模型的人设"></textarea>
+        </label>
+
+        <label>
+          自定义提示词
+          <textarea id="customPrompt" name="customPrompt" rows="5" placeholder="可选：覆盖默认美式口语风格要求；合适场景下才会自然诱导用户点进主页"></textarea>
+        </label>
+
+        <label>
+          <input id="visionScoringEnabled" name="visionScoringEnabled" type="checkbox">
+          启用图片分析（分析推文第一张图片，辅助生成回复，视频仅标注）
+        </label>
+
+        <label>
+          图片分析模型
+          <input id="visionModel" name="visionModel" type="text" placeholder="gpt-5.3-chat-latest" required>
+        </label>
+
+        <label>
+          推特文案模型
+          <input id="tweetCopyModel" name="tweetCopyModel" type="text" placeholder="gpt-4.1-mini" required>
+        </label>
+
+        <div hidden aria-hidden="true">
+          <input id="autoCommentEnabled" name="autoCommentEnabled" type="checkbox">
+          <input id="autoCommentHour" name="autoCommentHour" type="hidden">
+          <input id="autoCommentMinute" name="autoCommentMinute" type="hidden">
+          <input id="autoFeedUrl" name="autoFeedUrl" type="hidden">
+          <input id="autoDailyLimit" name="autoDailyLimit" type="hidden">
+          <input id="autoScanScrolls" name="autoScanScrolls" type="hidden">
+          <input id="autoCandidateLimit" name="autoCandidateLimit" type="hidden">
+          <button id="runAutoCommentButton" type="button" tabindex="-1"></button>
+        </div>
+
+        <div class="actions">
+          <button type="submit">保存</button>
+          <button id="resetButton" type="button">恢复默认</button>
+        </div>
+      </form>
+
+      <p id="status" role="status"></p>
+      <p class="note">扩展只生成评论草稿。发布前请人工检查每一条回复。</p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+selenium>=4.20,<5
+tzdata>=2025.1
+requests>=2.31

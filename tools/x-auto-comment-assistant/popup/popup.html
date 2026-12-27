@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X 评论草稿助手</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <div class="header-copy">
+          <h1>X 评论草稿助手</h1>
+          <p>筛选当前页面图文帖，排除视频/GIF，并按本地兴趣评分排序。</p>
+        </div>
+        <div class="header-actions">
+          <div class="header-action-row">
+            <button id="refreshButton" type="button">刷新</button>
+            <button id="generateAllButton" type="button">一键生成全部</button>
+            <button id="smartGenerateButton" type="button">智能生成回复</button>
+          </div>
+          <div class="header-action-row">
+            <button id="analyzeRepliesButton" type="button">分析回复</button>
+            <button id="analyzePostsButton" type="button">分析主贴</button>
+            <button id="analyzeCompetitorButton" type="button">分析竞品</button>
+            <button id="openAnalyticsButton" type="button">数据可视化</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="copy-generator">
+        <h2>生成推特文案</h2>
+        <button id="generateTweetCopyButton" type="button">直接生成文案</button>
+        <div id="tweetCopyResult" class="tweet-copy-result"></div>
+      </section>
+
+      <section id="status" class="status" role="status"></section>
+      <section id="tweetList" class="tweet-list"></section>
+
+      <footer>
+        <button id="optionsButton" type="button">设置</button>
+        <span>仅生成草稿，不会自动发布。</span>
+        <button id="downloadLogsButton" type="button" data-action="downloadLogs">下载日志</button>
+        <button id="clearLogsButton" type="button" data-action="clearLogs">清除日志</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,7 @@
+﻿{
+    "cronExpression":  "0 23 * * *",
+    "windowStart":  "23:00",
+    "windowEnd":  "07:00",
+    "replyIntervalMinSeconds":  1800,
+    "replyIntervalMaxSeconds":  2700
+}

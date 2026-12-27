@@ -1,0 +1,7 @@
+{
+  "name": "x-auto-post-region-aware",
+  "schedule": "*/5 * * * *",
+  "script": "x_auto_post_launch.py",
+  "no_agent": true,
+  "deliver": "local"
+}

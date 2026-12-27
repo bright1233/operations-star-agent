@@ -1,0 +1,46 @@
+﻿{
+    "manifest_version": 3,
+    "name": "X 自动评论助手",
+    "description": "每天自动读取 X 推荐流推文，筛选目标，生成 AI 评论并自动发布。",
+    "version": "0.1.0",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "sidePanel",
+        "alarms",
+        "tabs"
+    ],
+    "optional_host_permissions": [
+        "https://*/*"
+    ],
+    "host_permissions": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://api.openai.com/*",
+        "https://pbs.twimg.com/*",
+        "https://fix.twimg.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://x.com/*",
+                "https://twitter.com/*"
+            ],
+            "js": [
+                "src/content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_title": "X 自动评论助手"
+    },
+    "side_panel": {
+        "default_path": "popup/popup.html"
+    },
+    "options_page": "options/options.html"
+}

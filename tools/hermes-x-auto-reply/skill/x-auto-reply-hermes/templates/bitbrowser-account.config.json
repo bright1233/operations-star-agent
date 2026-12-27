@@ -1,0 +1,28 @@
+{
+  "accountId": "replace-account-id",
+  "browserProvider": "bitbrowser",
+  "bitBrowserApiUrl": "http://127.0.0.1:54345",
+  "bitBrowserProfileId": "",
+  "stateDir": "data/runtime/hermes/replace-account-id",
+  "apiBaseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "apiKey": "",
+  "replyModel": "qwen3.6-flash",
+  "visionModel": "qwen3.6-flash",
+  "tweetCopyModel": "qwen3.6-flash",
+  "maxTokens": 2048,
+  "replyLanguage": "English reply with Chinese translation",
+  "visionEnabled": true,
+  "autoScanScrolls": 5,
+  "candidateLimit": 10,
+  "repliedTweetDedupeEnabled": true,
+  "dailyLimit": 1,
+  "publishWaitSeconds": {
+    "afterNavigationMin": 4,
+    "afterNavigationMax": 9,
+    "beforeSubmitMin": 8,
+    "beforeSubmitMax": 18,
+    "betweenRepliesMin": 1800,
+    "betweenRepliesMax": 2700
+  },
+  "replyPhotoEnabled": false
+}

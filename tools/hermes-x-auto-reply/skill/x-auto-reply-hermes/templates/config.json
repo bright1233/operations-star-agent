@@ -1,0 +1,37 @@
+{
+  "apiBaseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "apiKey": "",
+  "replyModel": "qwen3.6-flash",
+  "visionModel": "qwen3.6-flash",
+  "tweetCopyModel": "qwen3.6-flash",
+  "maxTokens": 2048,
+  "replyLanguage": "English reply with Chinese translation",
+  "customPrompt": "",
+  "visionEnabled": true,
+  "homeUrl": "https://x.com/home",
+  "topN": 5,
+  "autoScanScrolls": 5,
+  "candidateLimit": 10,
+  "dailyLimit": 1,
+  "publishWaitSeconds": {
+    "afterNavigationMin": 4,
+    "afterNavigationMax": 9,
+    "beforeSubmitMin": 8,
+    "beforeSubmitMax": 18,
+    "betweenRepliesMin": 1800,
+    "betweenRepliesMax": 2100
+  },
+  "replyPhotoEnabled": true,
+  "replyPhotoDir": "C:\\Users\\YOUR_USER\\Desktop\\comment_photo",
+  "replyPhotoExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp"
+  ],
+  "photoUploadTimeoutSeconds": 30,
+  "activeWindowRandom": true,
+  "activeWindowDurationMinutes": 120,
+  "acceleratedReplyWaitMinSeconds": 600,
+  "acceleratedReplyWaitMaxSeconds": 900
+}

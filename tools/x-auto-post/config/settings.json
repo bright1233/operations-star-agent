@@ -1,0 +1,12 @@
+{
+  "bitBrowserApiUrl": "http://127.0.0.1:54345",
+  "dryRun": false,
+  "dailyPostLimit": 1,
+  "cronPostsPerWindow": 1,
+  "copyMode": "ai",
+  "scheduleTimezone": "Asia/Shanghai",
+  "mediaUploadTimeoutSeconds": 120,
+  "publishConfirmationTimeoutSeconds": 20,
+  "maxPublishAttempts": 2,
+  "executionTimeoutMinutes": 20
+}

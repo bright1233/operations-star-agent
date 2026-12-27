@@ -1,0 +1,28 @@
+﻿{
+    "regions":  {
+                    "US":  {
+                               "name":  "美国",
+                               "timezone":  "America/New_York",
+                               "recommendedPostWindow":  {
+                                                               "start":  "23:00",
+                                                               "end":  "07:00"
+                                                           },
+                               "postWindow":  {
+                                                  "start":  "02:35",
+                                                  "end":  "03:45"
+                                              }
+                           },
+                    "JP":  {
+                               "name":  "日本",
+                               "timezone":  "Asia/Tokyo",
+                               "recommendedPostWindow":  {
+                                                               "start":  "19:00",
+                                                               "end":  "23:00"
+                                                           },
+                               "postWindow":  {
+                                                  "start":  "19:00",
+                                                  "end":  "23:00"
+                                              }
+                           }
+                }
+}

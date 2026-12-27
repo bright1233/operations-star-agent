@@ -1,0 +1,143 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY before starting Compose}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-x_agent_ops}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD before starting Compose}@postgres:5432/${POSTGRES_DB:-x_agent_ops}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      ALLOW_EXISTING_TOOL_EXECUTION: "false"
+      SHARED_WORKSPACE: "false"
+      AUTO_START_WORKER: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: celery -A app.worker.celery_app:celery_app worker --loglevel=INFO --queues=default
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY before starting Compose}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-x_agent_ops}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD before starting Compose}@postgres:5432/${POSTGRES_DB:-x_agent_ops}
+      REDIS_URL: redis://redis:6379/0
+      ALLOW_EXISTING_TOOL_EXECUTION: "false"
+      SHARED_WORKSPACE: "false"
+      AUTO_START_WORKER: "false"
+    depends_on:
+      api:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  # Browser work is isolated from ordinary jobs.  In production this service
+  # should run on the Windows host that owns BitBrowser; the Compose service
+  # is useful for dry-run and environments where the browser runtime is
+  # reachable through host.docker.internal.
+  browser-worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: celery -A app.worker.celery_app:celery_app worker --loglevel=INFO --queues=browser
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY before starting Compose}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-x_agent_ops}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD before starting Compose}@postgres:5432/${POSTGRES_DB:-x_agent_ops}
+      REDIS_URL: redis://redis:6379/0
+      BITBROWSER_API_URL: ${BITBROWSER_API_URL:-http://host.docker.internal:54345}
+      ALLOW_EXISTING_TOOL_EXECUTION: "false"
+      SHARED_WORKSPACE: "false"
+      AUTO_START_WORKER: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      api:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-x_agent_ops}
+      POSTGRES_USER: ${POSTGRES_USER:-x_agent_ops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD before starting Compose}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-x_agent_ops} -d ${POSTGRES_DB:-x_agent_ops}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: change-me-in-local-env
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  prometheus_data:
+  grafana_data:

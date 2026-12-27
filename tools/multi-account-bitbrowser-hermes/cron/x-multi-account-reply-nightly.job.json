@@ -1,0 +1,9 @@
+{
+  "name": "x-multi-account-reply-nightly",
+  "schedule": "10 16 * * *",
+  "script": "x_multi_account_reply_nightly_launch.py",
+  "no_agent": true,
+  "deliver": "local",
+  "windowStart": "16:10",
+  "windowEnd": "17:10"
+}

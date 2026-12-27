@@ -1,0 +1,18 @@
+const el = id => document.getElementById(id);
+let overview = null;
+const statusLabel = {scheduled:'待执行',retry_scheduled:'等待重试',needs_review:'需人工核查',published:'已发布',dry_run_complete:'演练完成',failed:'失败',cancelled:'已取消',browser_starting:'启动浏览器',composing:'编辑中',uploading:'上传中',publishing:'发布确认中'};
+
+function esc(value){return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(data){overview=data; const m=data.metrics; el('planned').textContent=m.planned;el('published').textContent=`今日已发布 ${m.published} 条`;el('materials').textContent=m.materials.available;el('material-detail').textContent=`视频 ${m.materials.video} / 图片 ${m.materials.image}`;el('roles').textContent=m.roles;el('review').textContent=m.review;
+  el('reply-window').textContent=data.automation.replyWindow;el('reply-interval').textContent=data.automation.replyInterval;el('engagement-live').textContent=data.automation.engagementLive?'已开启 live':'仅演练';el('like-limit').textContent=`${data.automation.likeLimit} 次 / 账号 / 天`;
+  el('roleId').innerHTML=data.roles.filter(r=>r.enabled).map(r=>`<option value="${esc(r.roleId)}">${esc(r.name)} (${esc(r.handle)})</option>`).join('');
+  el('account-grid').innerHTML=data.roles.map(r=>`<article class="account"><div class="account-top"><div><h3>${esc(r.name)}</h3><p>${esc(r.handle)} · ${esc(r.region)}</p></div><span class="pill ${r.enabled?'':'off'}">${r.enabled?'已启用':'已停用'}</span></div><div class="account-meta"><span>待发帖<b>${r.queued}</b></span><span>回复额度<b>${esc(r.replyLimit)} / 天</b></span><span>互动<b>${r.engagementEnabled?'已启用':'关闭'}</b></span></div></article>`).join('');
+  el('queue-count').textContent=`共 ${data.queue.length} 条记录`; el('queue-body').innerHTML=data.queue.length?data.queue.map(t=>`<tr><td>${esc(t.time)}</td><td><b>${esc(t.role)}</b><br><small>${esc(t.handle)}</small></td><td>${t.type==='video'?'视频':'图片'}</td><td title="${esc(t.text)}">${esc(t.material)}</td><td><span class="status ${esc(t.status)}">${esc(statusLabel[t.status]||t.status)}</span></td><td>${['scheduled','retry_scheduled','needs_review'].includes(t.status)?`<button class="cancel" data-id="${esc(t.id)}">取消</button>`:'--'}</td></tr>`).join(''):'<tr><td colspan="6">暂无任务</td></tr>';
+}
+async function load(){const response=await fetch('/api/overview');if(!response.ok)throw new Error('无法读取本地运行数据');render(await response.json());}
+el('copy').addEventListener('input',e=>el('count').textContent=`${e.target.value.length} / 280`);
+el('refresh').addEventListener('click',()=>load().catch(showError));
+el('post-form').addEventListener('submit',async e=>{e.preventDefault();const msg=el('form-message');msg.textContent='正在创建待执行任务...';msg.className='form-message';try{const r=await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roleId:el('roleId').value,materialType:el('materialType').value,text:el('copy').value})});const data=await r.json();if(!r.ok)throw new Error(data.error);msg.textContent=`任务已加入队列 (${data.task.status})`;el('copy').value='';el('count').textContent='0 / 280';await load()}catch(err){msg.textContent=err.message;msg.className='form-message error'}});
+el('queue-body').addEventListener('click',async e=>{const id=e.target.dataset.id;if(!id)return;if(!confirm('确认取消该待执行任务？'))return;try{const r=await fetch(`/api/tasks/${id}/cancel`,{method:'POST'});const data=await r.json();if(!r.ok)throw new Error(data.error);await load()}catch(err){showError(err)}});
+function showError(error){const msg=el('form-message');msg.textContent=error.message||'操作失败';msg.className='form-message error';}
+load().catch(showError);
